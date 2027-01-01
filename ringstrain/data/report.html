@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; object-src 'none'">
+<title>环张力能 · 结构报告</title>
+<style>
+:root{--ink:#152f2f;--muted:#59716e;--green:#006f62;--line:#d9e3df;--pale:#e6f3ee;--warm:#ef982d;--red:#a93c23;--body:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f4;color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:none}button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #eeac53;outline-offset:2px}
+.wrap{max-width:1296px;margin:auto;padding:0 clamp(18px,4vw,60px)}
+.top{border-bottom:1px solid var(--line);background:#fff}
+.bar,.flex,.tool,.unit,.logo,.row,.right{display:flex;align-items:center}
+.flex,.bar{justify-content:space-between;gap:12px}.bar{height:70px}
+.logo{gap:11px;color:#12332e;font-size:20px;font-weight:700;letter-spacing:-.5px}
+.logo span{margin-left:5px;padding-left:17px;border-left:1px solid var(--line);font-size:13px;font-weight:500;color:var(--muted);letter-spacing:1px}
+.logo svg{width:32px;height:34px}
+.unit{background:#ebf0ed;padding:3px;border-radius:9px;gap:1px}
+.unit button{line-height:1;padding:9px 13px;border-radius:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.unit button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #0c2f2923;color:var(--green)}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.35;letter-spacing:.2px}h2{font-size:21px;font-weight:650;line-height:1.5}
+.intro{margin:32px 0 24px}.lead{color:var(--muted);margin-top:7px}.right{gap:15px}
+.action{display:flex;align-items:center;gap:7px;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 13px;height:37px}
+.action:hover,.nav button:not(:disabled):hover{background:var(--pale)}
+.layout{display:grid;grid-template-columns:minmax(0,1.51fr) minmax(330px,1fr);gap:22px;align-items:start}
+.box{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 6px #162b2603}
+.tool{padding:16px;gap:11px;flex-wrap:wrap}
+.search{position:relative;flex:1;min-width:140px}.search svg{position:absolute;left:12px;top:12px;pointer-events:none;color:#708682}
+.search input,select{border:1px solid #d3dfda;border-radius:8px;height:40px;font-size:13px;background:white}
+.search input{padding:0 8px 0 37px;width:100%;outline-offset:-1px}input::placeholder{color:#718380}
+select{max-width:169px;padding:0 9px}
+.line,.row{display:grid;grid-template-columns:32px minmax(112px,1fr) minmax(74px,1.12fr) 84px;align-items:center;gap:12px;text-align:left;padding:0 20px}
+.line{border-top:1px solid #edf1ef;border-bottom:1px solid var(--line);height:40px;background:#f7f9f7;color:var(--muted);font-size:12px;font-weight:500}
+.line :last-child{text-align:right}.line button{padding:4px 0;text-align:right;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9fb7af}
+.row{width:100%;height:65px;border-bottom:1px solid #e7edea;position:relative;font-size:14px}
+.row:hover{background:#f7faf9}.row:focus-visible{outline-offset:-3px;z-index:1}.row[aria-pressed=true]{background:var(--pale)}
+.row[aria-pressed=true]:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--green)}
+.ix,.sub,.muted,.nav,.fine{color:var(--muted);font-size:12px}.ix,.val,.number,.nav{font-variant-numeric:tabular-nums}
+.name,.sub{display:block;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.name{font-weight:600}
+.val{text-align:right;font-size:16px;font-weight:600}.row[aria-pressed=true] .val,.row[aria-pressed=true] .name{color:var(--green)}
+.track{position:relative;height:7px;background:#eaf0ed;border-radius:5px}
+.fill{position:absolute;top:0;height:100%;border-radius:5px;background:#83b6a9}
+.row[aria-pressed=true] .track{background:#d0e7df}.row[aria-pressed=true] .fill{background:var(--green)}
+.fill.neg{background:#b97625}.zero{position:absolute;top:-3px;width:1px;height:13px;background:#66817a}
+.bad{color:var(--red);font-size:12px}.method{font-size:12px;color:#4d635e;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.nav{padding:12px 19px;min-height:55px}.nav .right{gap:12px}.nav button{width:30px;height:30px;border:1px solid var(--line);border-radius:7px;display:grid;place-items:center}
+.detail{position:sticky;top:15px;min-width:0}
+.panel{padding:22px 24px}.panel+.panel{border-top:1px solid var(--line)}
+.panel h2,.entry,.note,.chips,.reference,.result{overflow-wrap:anywhere}
+.chips{color:var(--muted);font-size:12px;line-height:1.55;margin-top:4px}.tag{padding:3px 9px;font-size:12px;white-space:nowrap;background:#e8f4ed;color:var(--green);border-radius:6px}
+.graph{background:radial-gradient(circle,#dfe9e4 .75px,transparent .9px) 0 0/15px 15px,#f7faf8;margin:16px 0 0;display:grid;justify-items:center;align-content:center;position:relative;height:188px;border-radius:11px;overflow:hidden}
+.graph img{max-width:100%;object-fit:contain;width:100%;height:175px;display:block}
+.graph .legend{position:absolute;bottom:7px;left:10px;font-size:11px;color:#79511f;background:#fff9;padding:2px 6px;border-radius:5px}
+.legend i{display:inline-block;width:13px;height:5px;background:#ffb04c;border-radius:2px;vertical-align:2px;margin-right:6px}
+.result{padding-top:16px}.number{font-size:36px;line-height:1.2;font-weight:650;letter-spacing:-.8px;color:var(--green)}.number small{font-size:15px;letter-spacing:0;font-weight:500}
+.other{font-size:15px;white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.entry{font-size:13px;line-height:1.6}.entry+.entry{margin-top:14px}.label{font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.code{font-family:"Cascadia Mono",Consolas,monospace;font-size:14px;word-break:break-word}
+.note{font-size:12.5px;padding:12px 14px;background:#f3f6f4;margin-top:17px;line-height:1.8;border-radius:8px;color:#3e5752}
+a{color:var(--green);font-weight:500;text-underline-offset:3px}
+.reference{font-size:12px;color:var(--muted);margin-top:13px}
+.reference a{display:inline-block;margin-left:5px}.empty{padding:62px 20px;text-align:center;color:var(--muted)}
+footer{padding:22px 0 36px;font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:940px){.wrap{padding:0 18px}.layout{grid-template-columns:minmax(0,1.25fr) minmax(306px,1fr);gap:14px}.row,.line{grid-template-columns:22px minmax(80px,1fr) minmax(68px,.75fr) 70px;padding:0 13px;gap:8px}.panel{padding:18px}.val{font-size:14px}.number{font-size:30px}.other{font-size:13px}.tool{gap:8px;padding:12px}.name{font-size:13px}}
+@media(max-width:750px){.layout{grid-template-columns:minmax(0,1fr)}.detail{position:static}.intro{margin:21px 0 17px}.lead{font-size:13px}.bar{height:60px}.logo span,.action{display:none}.logo{font-size:18px}.unit button{padding:8px 9px}.wrap{padding:0 13px}.row{height:56px}h1{font-size:26px}.row,.line{grid-template-columns:22px minmax(80px,1fr) minmax(62px,.8fr) 70px}.search{min-width:120px}.panel{padding:17px 20px}.graph{height:174px}select{max-width:122px}.nav{padding:10px 14px}}
+@media(max-width:380px){.row,.line{grid-template-columns:20px minmax(80px,1fr) 75px}.row>:nth-child(3),.line>:nth-child(3){display:none}.number{font-size:26px}.unit button{font-size:12px}.logo svg{width:25px}.logo{gap:5px}}
+@media print{.bar{height:42px}.tool,.unit,.action,.nav{display:none}.wrap{padding:0}.row{height:46px;break-inside:avoid}.layout{display:block}.detail{position:static;margin-top:15px;break-inside:avoid}.panel{padding:14px}.graph{height:155px}.track{print-color-adjust:exact}.box{overflow:visible}.intro{margin:16px 0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+<div class="logo"><svg viewBox="0 0 34 36" fill="none" aria-hidden="true"><path d="M16 2 30 10v16l-14 8L2 26V10Z" fill="#006f62"/><path d="M9 22 16 10l8 12z" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="25" cy="22.4" r="3.2" fill="#ffc46f"/></svg>Ringstrain<span>结构报告</span></div>
+<div class="right"><div class="unit" role="group" aria-label="显示单位"><button aria-pressed="true" id="kcal">kcal/mol</button><button aria-pressed="false" id="kj">kJ/mol</button></div>
+<button class="action" id="print"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V2h10v4M5 14H2V6h16v8h-3M5 11h10v7H5zM14 8.6h1.5"/></svg>打印</button></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1>环张力能</h1><p class="lead" id="summary"></p></div>
+<div class="layout">
+<section class="box" aria-label="分子列表">
+<div class="tool">
+<label class="search"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5.5 5.5"/></svg><input type="search" id="search" autocomplete="off" aria-label="搜索分子" placeholder="搜索名称、分子式或 SMILES"></label>
+<select aria-label="筛选计算方法" id="method"><option value="">全部方法</option></select>
+<select aria-label="筛选环系" id="kind"><option value="">全部环系</option></select>
+</div>
+<div class="line"><span>序号</span><span>分子</span><span id="measure">相对长度</span><button id="sort" title="按能量排序">kcal/mol ↕</button></div>
+<div id="list"></div>
+<div class="nav flex"><span id="count"></span><div class="right"><button id="prev" aria-label="上一页"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3 5 8l5 5"/></svg></button><span id="pages"></span><button id="next" aria-label="下一页"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 3 5 5-5 5"/></svg></button></div></div>
+</section>
+<aside id="detail" class="box detail" aria-label="分子详情" aria-live="polite"></aside>
+</div>
+<footer>数值按每摩尔完整分子计。1 kcal = 4.184 kJ。不同方法的参考态可能不同，比较时请先筛选同一方法。</footer>
+<noscript>要查看结构和能量，请启用本地 JavaScript，或直接查看 CSV。</noscript>
+</main>
+<script type="application/json" id="data">[<!--MOLECULE_DATA-->]</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const rows=JSON.parse($("data").textContent);
+const unique=a=>[...new Set(a)];
+const methods=unique(rows.map(x=>x.method));
+const kinds=unique(rows.flatMap(x=>x.types));
+for (const [el,opts] of [[$("kind"),kinds],[$("method"),methods]]){
+  for (const key of opts) el.add(new Option(key,key));
+  if (opts.length<2) el.hidden=true;
+}
+const numeric=rows.filter(x=>x.value!==null);
+const sampleMethods=unique(numeric.map(x=>x.method));
+$("summary").textContent=rows.length+" 条记录  ·  "+numeric.length+" 条有数值  ·  "+(sampleMethods.length===1?sampleMethods[0]:sampleMethods.length>1?"含多种方法，筛选后可比较能量":"请查看各行原因");
+let unit="kcal/mol", factor=1, page=0, order=0, chosen=rows[0], pageSize=8, printing=false;
+const el=(tag,cls="",txt="")=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};
+const formatted=(x,f=factor)=>x===null?"—":(x*f).toFixed(2);
+const subdigits=x=>x.replace(/[0-9]/g,d=>"₀₁₂₃₄₅₆₇₈₉"[+d]);
+const state={invalid:"输入错误",not_found:"未收录",unsupported:"不支持",failed:"计算失败",ambiguous:"构型待定",no_ring:"无环",ok:""};
+function field(key,value,cl=""){
+  const x=el("div","entry");x.append(el("div","label",key),el("div",cl,value));return x
+}
+function show(r){
+  const detail=$("detail");detail.replaceChildren();
+  if(!r){detail.append(el("div","empty","请选择分子"));return}
+  const top=el("div","panel"),head=el("div","flex"),lower=el("div","panel");
+  head.append(el("h2","",r.name));
+  if(r.formula)head.append(el("span","tag",subdigits(r.formula)));
+  top.append(head,el("div","chips",[...r.types,r.method].join("  ·  ")));
+  if(r.image){
+    const graph=el("div","graph"),img=el("img");img.src=r.image;img.alt=r.name+" 分子结构";graph.append(img);
+    if(r.marked){const legend=el("div","legend","开环位置");legend.prepend(el("i"));graph.append(legend)}
+    top.append(graph)
+  }
+  if(r.value!==null){
+    const line=el("div","flex result"),num=el("div","number",formatted(r.value));
+    num.append(el("small",""," "+unit));const other=factor===1?formatted(r.value,4.184)+" kJ/mol":formatted(r.value,1)+" kcal/mol";
+    line.append(num,el("div","other",other));top.append(line);
+    if(r.low!==null)top.append(el("p","chips",(r.kind==="known_isomers"?"已收录异构体":"已算开环候选")+"范围  "+formatted(r.low)+" – "+formatted(r.high)+" "+unit));
+  }else{top.append(el("div","note bad",r.error||state[r.status]))}
+  if(r.assumed&&r.original)lower.append(field("输入 SMILES",r.original,"code"));
+  if(r.smiles)lower.append(field(r.assumed?"采用的构型":"SMILES",r.smiles,"code"));
+  if(r.equation)lower.append(field(r.equation.includes("->")?"参考反应":"计算式",r.equation.replace("->","→"),"code"));
+  if(r.notes)lower.append(el("div","note",r.notes.split(" | ").join(" ")));
+  if(r.ref||r.url){
+    const cite=el("div","reference",r.ref);
+    if(r.url){const a=el("a","","方法来源 ↗");a.href=r.url;a.rel="noopener noreferrer";a.target="_blank";cite.append(a)}
+    lower.append(cite)
+  }
+  detail.append(top);if(lower.childElementCount)detail.append(lower);
+}
+function draw(){
+  const q=$("search").value.trim().toLowerCase(), type=$("kind").value, meth=$("method").value;
+  const data=rows.filter(r=>(!type||r.types.includes(type))&&(!meth||r.method===meth)&&
+    (!q||[r.name,r.smiles,r.original,r.formula,subdigits(r.formula)].some(s=>s.toLowerCase().includes(q))));
+  const ok=data.filter(r=>r.value!==null), single=unique(ok.map(r=>r.method)).length===1;
+  if(!single)order=0;
+  if(order)data.sort((a,b)=>a.value===null?(b.value===null?0:1):b.value===null?-1:(a.value-b.value)*order);
+  const size=printing?Math.max(data.length,1):pageSize;
+  const total=Math.max(1,Math.ceil(data.length/size));
+  page=Math.max(0,Math.min(page,total-1));
+  const part=data.slice(page*size,(page+1)*size);
+  if(!part.includes(chosen))chosen=part[0];
+  const low=ok.reduce((a,r)=>Math.min(a,r.value),0), high=ok.reduce((a,r)=>Math.max(a,r.value),0);
+  const range=high-low||1, origin=-low/range*100;
+  $("measure").textContent=single?"能量分布":"方法";
+  $("sort").disabled=!single;$("sort").textContent=unit+(single?[" ↕"," ↑"," ↓"][order<0?2:order]:"");
+  const list=$("list");list.replaceChildren();
+  if(!part.length)list.append(el("div","empty","没有匹配项，请调整搜索或筛选条件。"));
+  for(const r of part){
+    const btn=el("button","row");btn.setAttribute("aria-pressed",String(chosen===r));
+    const col=el("span");col.append(el("span","name",r.name),el("span","sub",subdigits(r.formula)||state[r.status]||r.smiles));
+    btn.append(el("span","ix",String(r.index).padStart(2,"0")),col);
+    if(single&&r.value!==null){
+      const track=el("span","track"),fill=el("span","fill"+(r.value<0?" neg":""));track.setAttribute("aria-hidden","true");
+      const percent=(r.value-low)/range*100;
+      fill.style.left=Math.min(origin,percent)+"%";fill.style.width=Math.abs(percent-origin)+"%";track.append(fill);
+      if(low<0){const z=el("span","zero");z.style.left=origin+"%";track.append(z)}
+      btn.append(track)
+    }else btn.append(el("span","method",r.method));
+    btn.append(el("span",r.value===null?"val bad":"val",r.value===null?(state[r.status]||"—"):formatted(r.value)));
+    btn.onclick=()=>{
+      chosen=r;for(const b of list.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b===btn));
+      show(chosen);
+      if(matchMedia("(max-width:750px)").matches)$("detail").scrollIntoView({block:"start"})
+    };
+    list.append(btn)
+  }
+  $("prev").disabled=!page;$("next").disabled=page+1>=total;
+  $("pages").textContent=(data.length?page+1:0)+" / "+(data.length?total:0);
+  $("count").textContent="显示 "+data.length+" / "+rows.length+" 条";
+  show(chosen);
+}
+for(const k of ["search","method","kind"])$(k).addEventListener("input",()=>{page=0;draw()});
+$("sort").onclick=()=>{order=order===0?-1:order===-1?1:0;page=0;draw()};
+$("prev").onclick=()=>{page--;draw()};$("next").onclick=()=>{page++;draw()};
+for(const k of ["kcal","kj"])$(k).onclick=()=>{
+  unit=$(k).textContent;factor=k==="kcal"?1:4.184;
+  for(const t of ["kcal","kj"])$(t).setAttribute("aria-pressed",String(k===t));draw()
+};
+let oldPage=0;$("print").onclick=()=>window.print();
+window.addEventListener("beforeprint",()=>{oldPage=page;printing=true;draw()});
+window.addEventListener("afterprint",()=>{printing=false;page=oldPage;draw()});
+draw();
+</script>
+</body>
+</html>

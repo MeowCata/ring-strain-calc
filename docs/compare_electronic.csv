@@ -1,0 +1,25 @@
+﻿name_or_id,smiles,source_quantity,source_kcal_mol,requested_method,status,estimated_kcal_mol,absolute_difference_kcal_mol,ring_types,match,equation,error,warnings,rdkit
+"RSE Atlas id=10751, E (kcal/mol)_x",C1CC1,AIMNet2 / E,29.23461410321021,compute,ok,28.632899,0.601715,monocyclic|nonaromatic,ideal,C1CC1 + CC -> CCCCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=14158, E (kcal/mol)_x",C1CCC1,AIMNet2 / E,27.65212758058689,compute,ok,26.928421,0.723707,monocyclic|nonaromatic,ideal,C1CCC1 + CC -> CCCCCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=15807, E (kcal/mol)_x",C1CCCC1,AIMNet2 / E,8.443703705085989,compute,ok,8.141800,0.301904,monocyclic|nonaromatic,ideal,C1CCCC1 + CC -> CCCCCCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=20778, E (kcal/mol)_x",C1CCCCC1,AIMNet2 / E,2.4492837011832904,compute,ok,2.154391,0.294893,monocyclic|nonaromatic,ideal,C1CCCCC1 + CC -> CCCCCCCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=3389, E (kcal/mol)_x",C1CCCCCC1,AIMNet2 / E,8.198673172040383,compute,ok,8.011942,0.186731,monocyclic|nonaromatic,ideal,C1CCCCCC1 + CC -> CCCCCCCCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=19987, E (kcal/mol)_x",C1CCCCCCC1,AIMNet2 / E,11.530295793187138,compute,ok,11.462329,0.067967,monocyclic|nonaromatic,ideal,C1CCCCCCC1 + CC -> CCCCCCCCCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=13269, E (kcal/mol)_x",C1=CC1,AIMNet2 / E,56.25154265774356,compute,ok,56.896680,0.645138,monocyclic|nonaromatic,forced,C1=CC1 + CC -> C/C=C\CC,,气相电子能估算，未加零点能或温度校正。|使用取代碳或不饱和碳相邻的切口，参考物可能有额外位阻或电子效应。,2026.03.2
+"RSE Atlas id=2120, E (kcal/mol)_x",C1=CCC1,AIMNet2 / E,31.399500843622395,compute,ok,31.253732,0.145769,monocyclic|nonaromatic,relaxed,C1=CCC1 + CC -> CC/C=C\CC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=10512, E (kcal/mol)_x",C1=CCCC1,AIMNet2 / E,6.003088291224467,compute,ok,6.766021,0.762932,monocyclic|nonaromatic,relaxed,C1=CCCC1 + CC -> CC/C=C\CCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=6093, E (kcal/mol)_x",C1=CCCCC1,AIMNet2 / E,1.6503690797917938,compute,ok,2.174632,0.524263,monocyclic|nonaromatic,ideal,C1=CCCCC1 + CC -> CCC/C=C\CCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=6923, E (kcal/mol)_x",C1CO1,AIMNet2 / E,29.174247006482545,compute,ok,28.631682,0.542565,monocyclic|nonaromatic|heterocyclic,relaxed,C1CO1 + CC -> CCOCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=12331, E (kcal/mol)_x",C1CN1,AIMNet2 / E,29.79718833150816,compute,ok,29.995441,0.198253,monocyclic|nonaromatic|heterocyclic,relaxed,C1CN1 + CC -> CCNCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=19244, E (kcal/mol)_x",C1CS1,AIMNet2 / E,20.3192645656047,compute,ok,20.169492,0.149773,monocyclic|nonaromatic|heterocyclic,relaxed,C1CS1 + CC -> CCSCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=252, E (kcal/mol)_x",C1COC1,AIMNet2 / E,27.07167051856754,compute,ok,26.800112,0.271558,monocyclic|nonaromatic|heterocyclic,relaxed,C1COC1 + CC -> CCCOCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=6437, E (kcal/mol)_x",C1CNC1,AIMNet2 / E,27.48879353529412,compute,ok,28.205265,0.716472,monocyclic|nonaromatic|heterocyclic,relaxed,C1CNC1 + CC -> CCCNCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=20584, E (kcal/mol)_x",C1CCOC1,AIMNet2 / E,8.167538772255615,compute,ok,7.990808,0.176731,monocyclic|nonaromatic|heterocyclic,ideal,C1CCOC1 + CC -> CCCOCCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=16387, E (kcal/mol)_x",C1CCNC1,AIMNet2 / E,8.050571879848304,compute,ok,8.033451,0.017121,monocyclic|nonaromatic|heterocyclic,ideal,C1CCNC1 + CC -> CCCNCCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=12384, E (kcal/mol)_x",C1CCNCC1,AIMNet2 / E,2.701886916567388,compute,ok,2.333717,0.368170,monocyclic|nonaromatic|heterocyclic,ideal,C1CCNCC1 + CC -> CCCCNCCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=22180, E (kcal/mol)_x",C1COCCN1,AIMNet2 / E,4.646769186193848,compute,ok,3.922972,0.723797,monocyclic|nonaromatic|heterocyclic,relaxed,C1COCCN1 + CC -> CCNCCOCC,,气相电子能估算，未加零点能或温度校正。|开环可能改变分子内氢键，能差可能包含非环张力贡献。,2026.03.2
+"RSE Atlas id=11359, E (kcal/mol)_x",O=C1CCN1,AIMNet2 / E,25.982636025749365,compute,ok,26.112651,0.130015,monocyclic|nonaromatic|heterocyclic|substituted,relaxed,O=C1CCN1 + CC -> CCNC(=O)CC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=18855, E (kcal/mol)_x",O=C1CCO1,AIMNet2 / E,25.14435877557151,compute,ok,25.417434,0.273075,monocyclic|nonaromatic|heterocyclic|substituted,relaxed,O=C1CCO1 + CC -> CCOC(=O)CC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=21851, E (kcal/mol)_x",O=C1CCCO1,AIMNet2 / E,8.70140941245954,compute,ok,9.015706,0.314297,monocyclic|nonaromatic|heterocyclic|substituted,relaxed,O=C1CCCO1 + CC -> CCCOC(=O)CC,,气相电子能估算，未加零点能或温度校正。|范围为已计算的不同开环反应所得的最小至最大值，不代表置信区间。,2026.03.2
+"RSE Atlas id=1218, E (kcal/mol)_x",O=C1CCCC1,AIMNet2 / E,6.732016258961945,compute,ok,6.317678,0.414338,monocyclic|nonaromatic|substituted,ideal,O=C1CCCC1 + CC -> CCCC(=O)CCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
+"RSE Atlas id=8158, E (kcal/mol)_x",O=C1CCCCC1,AIMNet2 / E,3.663444124765889,compute,ok,3.243253,0.420192,monocyclic|nonaromatic|substituted,ideal,O=C1CCCCC1 + CC -> CCCCC(=O)CCC,,气相电子能估算，未加零点能或温度校正。,2026.03.2
